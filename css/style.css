@@ -1,0 +1,1667 @@
+/* =========================================================
+   CAMERA STUDIO
+   Premium Responsive Camera Interface
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+:root {
+
+    --black:
+        #000000;
+
+    --background:
+        #050505;
+
+    --surface:
+        rgba(18, 18, 18, 0.82);
+
+    --surface-solid:
+        #111111;
+
+    --surface-light:
+        rgba(255, 255, 255, 0.12);
+
+    --surface-hover:
+        rgba(255, 255, 255, 0.18);
+
+    --white:
+        #ffffff;
+
+    --muted:
+        rgba(255, 255, 255, 0.58);
+
+    --blue:
+        #2563eb;
+
+    --red:
+        #ef4444;
+
+    --border:
+        rgba(255, 255, 255, 0.12);
+
+    --radius:
+        18px;
+
+    --tilt-x:
+        0;
+
+    --tilt-y:
+        0;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+
+    background:
+        var(--black);
+
+    color:
+        var(--white);
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    -webkit-font-smoothing:
+        antialiased;
+
+    text-rendering:
+        optimizeLegibility;
+}
+
+
+/* =========================================================
+   MAIN CAMERA APPLICATION
+========================================================= */
+
+.camera {
+
+    position:
+        relative;
+
+    width:
+        100vw;
+
+    height:
+        100dvh;
+
+    min-height:
+        100vh;
+
+    overflow:
+        hidden;
+
+    background:
+        var(--black);
+
+    isolation:
+        isolate;
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.top-bar {
+
+    position:
+        absolute;
+
+    top:
+        0;
+
+    left:
+        0;
+
+    right:
+        0;
+
+    height:
+        88px;
+
+    padding:
+        18px 20px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    z-index:
+        20;
+
+    pointer-events:
+        none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.72),
+            rgba(0, 0, 0, 0.28),
+            transparent
+        );
+}
+
+
+.top-bar > * {
+
+    pointer-events:
+        auto;
+}
+
+
+/* =========================================================
+   CAMERA STATUS
+========================================================= */
+
+.camera-status {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    min-width:
+        70px;
+
+    padding:
+        7px 12px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(0, 0, 0, 0.35);
+
+    backdrop-filter:
+        blur(14px);
+
+    -webkit-backdrop-filter:
+        blur(14px);
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        0.12em;
+
+    color:
+        rgba(255, 255, 255, 0.9);
+}
+
+
+/* =========================================================
+   ICON BUTTONS
+========================================================= */
+
+.icon-button {
+
+    width:
+        44px;
+
+    height:
+        44px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(20, 20, 20, 0.55);
+
+    color:
+        white;
+
+    font-size:
+        19px;
+
+    cursor:
+        pointer;
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+
+    transition:
+        transform 0.18s ease,
+        background 0.18s ease,
+        border-color 0.18s ease;
+}
+
+
+.icon-button:hover {
+
+    background:
+        var(--surface-hover);
+
+    border-color:
+        rgba(255, 255, 255, 0.2);
+}
+
+
+.icon-button:active {
+
+    transform:
+        scale(0.9);
+}
+
+
+.icon-button.active {
+
+    background:
+        var(--blue);
+
+    border-color:
+        var(--blue);
+
+    box-shadow:
+        0 0 25px rgba(37, 99, 235, 0.35);
+}
+
+
+/* =========================================================
+   PREVIEW CONTAINER
+========================================================= */
+
+.preview-container {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    overflow:
+        hidden;
+
+    background:
+        #000;
+
+    perspective:
+        1200px;
+}
+
+
+/* =========================================================
+   LIVE VIDEO
+========================================================= */
+
+#cameraPreview {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    display:
+        block;
+
+    object-fit:
+        cover;
+
+    background:
+        #000;
+
+    transform:
+        translate3d(
+            calc(var(--tilt-x) * 5px),
+            calc(var(--tilt-y) * 5px),
+            0
+        );
+
+    transform-origin:
+        center;
+
+    transition:
+        filter 0.25s ease;
+
+    will-change:
+        transform;
+
+    backface-visibility:
+        hidden;
+
+    -webkit-backface-visibility:
+        hidden;
+}
+
+
+/* =========================================================
+   SELFIE MIRROR
+========================================================= */
+
+#cameraPreview.mirror {
+
+    transform:
+        translate3d(
+            calc(var(--tilt-x) * 5px),
+            calc(var(--tilt-y) * 5px),
+            0
+        )
+        scaleX(-1);
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.grid-overlay {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    display:
+        none;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    grid-template-rows:
+        repeat(3, 1fr);
+
+    pointer-events:
+        none;
+
+    opacity:
+        0.65;
+}
+
+
+.grid-overlay.visible {
+
+    display:
+        grid;
+}
+
+
+.grid-overlay span {
+
+    border-right:
+        1px solid
+        rgba(255, 255, 255, 0.24);
+
+    border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.24);
+}
+
+
+.grid-overlay span:nth-child(3n) {
+
+    border-right:
+        none;
+}
+
+
+.grid-overlay span:nth-child(n + 7) {
+
+    border-bottom:
+        none;
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+.timer-display {
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    left:
+        50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    min-width:
+        100px;
+
+    text-align:
+        center;
+
+    font-size:
+        clamp(72px, 18vw, 150px);
+
+    line-height:
+        1;
+
+    font-weight:
+        700;
+
+    font-variant-numeric:
+        tabular-nums;
+
+    color:
+        white;
+
+    text-shadow:
+        0 6px 30px rgba(0, 0, 0, 0.65);
+
+    pointer-events:
+        none;
+}
+
+
+/* =========================================================
+   EFFECT BAR
+========================================================= */
+
+.effects {
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    right:
+        0;
+
+    bottom:
+        178px;
+
+    z-index:
+        15;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        9px;
+
+    padding:
+        0 16px;
+
+    overflow-x:
+        auto;
+
+    scrollbar-width:
+        none;
+
+    scroll-behavior:
+        smooth;
+}
+
+
+.effects::-webkit-scrollbar {
+
+    display:
+        none;
+}
+
+
+/* =========================================================
+   EFFECT BUTTON
+========================================================= */
+
+.effect {
+
+    flex:
+        0 0 auto;
+
+    padding:
+        8px 13px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(0, 0, 0, 0.42);
+
+    color:
+        rgba(255, 255, 255, 0.72);
+
+    font-size:
+        12px;
+
+    font-weight:
+        600;
+
+    white-space:
+        nowrap;
+
+    cursor:
+        pointer;
+
+    backdrop-filter:
+        blur(14px);
+
+    -webkit-backdrop-filter:
+        blur(14px);
+
+    transition:
+        transform 0.18s ease,
+        background 0.18s ease,
+        color 0.18s ease;
+}
+
+
+.effect:active {
+
+    transform:
+        scale(0.94);
+}
+
+
+.effect.active {
+
+    background:
+        rgba(255, 255, 255, 0.96);
+
+    color:
+        #000;
+
+    border-color:
+        white;
+
+    box-shadow:
+        0 4px 20px
+        rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   CAMERA MODES
+========================================================= */
+
+.camera-modes {
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    bottom:
+        132px;
+
+    transform:
+        translateX(-50%);
+
+    z-index:
+        15;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        26px;
+
+    padding:
+        5px 12px;
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(0, 0, 0, 0.25);
+
+    backdrop-filter:
+        blur(10px);
+
+    -webkit-backdrop-filter:
+        blur(10px);
+}
+
+
+.mode {
+
+    position:
+        relative;
+
+    border:
+        none;
+
+    background:
+        transparent;
+
+    color:
+        rgba(255, 255, 255, 0.55);
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        0.1em;
+
+    cursor:
+        pointer;
+
+    padding:
+        6px 0;
+}
+
+
+.mode.active {
+
+    color:
+        white;
+}
+
+
+.mode.active::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    bottom:
+        -2px;
+
+    width:
+        16px;
+
+    height:
+        2px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius:
+        999px;
+
+    background:
+        white;
+}
+
+
+/* =========================================================
+   CAMERA CONTROLS
+========================================================= */
+
+.camera-controls {
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    right:
+        0;
+
+    bottom:
+        28px;
+
+    z-index:
+        20;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        clamp(45px, 12vw, 100px);
+}
+
+
+/* =========================================================
+   SECONDARY CONTROLS
+========================================================= */
+
+.secondary-control {
+
+    width:
+        48px;
+
+    height:
+        48px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(15, 15, 15, 0.52);
+
+    color:
+        white;
+
+    font-size:
+        22px;
+
+    cursor:
+        pointer;
+
+    backdrop-filter:
+        blur(16px);
+
+    -webkit-backdrop-filter:
+        blur(16px);
+
+    transition:
+        transform 0.18s ease,
+        background 0.18s ease;
+}
+
+
+.secondary-control:hover {
+
+    background:
+        rgba(255, 255, 255, 0.14);
+}
+
+
+.secondary-control:active {
+
+    transform:
+        scale(0.88);
+}
+
+
+.secondary-control:disabled {
+
+    opacity:
+        0.35;
+
+    cursor:
+        not-allowed;
+}
+
+
+/* =========================================================
+   SHUTTER
+========================================================= */
+
+.shutter {
+
+    width:
+        78px;
+
+    height:
+        78px;
+
+    padding:
+        5px;
+
+    border:
+        3px solid
+        rgba(255, 255, 255, 0.95);
+
+    border-radius:
+        50%;
+
+    background:
+        transparent;
+
+    cursor:
+        pointer;
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.2s ease;
+}
+
+
+.shutter span {
+
+    display:
+        block;
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    border-radius:
+        50%;
+
+    background:
+        white;
+
+    box-shadow:
+        0 0 0 1px
+        rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.18s ease,
+        border-radius 0.18s ease;
+}
+
+
+.shutter:hover {
+
+    transform:
+        scale(1.03);
+}
+
+
+.shutter:active {
+
+    transform:
+        scale(0.92);
+}
+
+
+.shutter:active span {
+
+    transform:
+        scale(0.86);
+}
+
+
+/* =========================================================
+   VIDEO MODE
+========================================================= */
+
+.shutter.video-mode {
+
+    border-color:
+        var(--red);
+}
+
+
+.shutter.video-mode span {
+
+    background:
+        var(--red);
+}
+
+
+.shutter.recording span {
+
+    transform:
+        scale(0.42);
+
+    border-radius:
+        12px;
+}
+
+
+/* =========================================================
+   SETTINGS PANEL
+========================================================= */
+
+.settings-panel {
+
+    position:
+        absolute;
+
+    top:
+        0;
+
+    right:
+        0;
+
+    width:
+        min(400px, 100%);
+
+    height:
+        100%;
+
+    z-index:
+        60;
+
+    padding:
+        28px 24px;
+
+    overflow-y:
+        auto;
+
+    background:
+        rgba(12, 12, 12, 0.96);
+
+    border-left:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+    backdrop-filter:
+        blur(28px);
+
+    -webkit-backdrop-filter:
+        blur(28px);
+
+    transform:
+        translateX(100%);
+
+    transition:
+        transform 0.35s
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        );
+}
+
+
+.settings-panel.open {
+
+    transform:
+        translateX(0);
+}
+
+
+/* =========================================================
+   SETTINGS HEADER
+========================================================= */
+
+.settings-header {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    padding-bottom:
+        25px;
+
+    margin-bottom:
+        12px;
+
+    border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+}
+
+
+.settings-header h2 {
+
+    font-size:
+        21px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        -0.02em;
+}
+
+
+.close-button {
+
+    width:
+        40px;
+
+    height:
+        40px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(255, 255, 255, 0.07);
+
+    color:
+        white;
+
+    font-size:
+        25px;
+
+    cursor:
+        pointer;
+}
+
+
+/* =========================================================
+   SETTING
+========================================================= */
+
+.setting {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        10px;
+
+    padding:
+        18px 0;
+
+    border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.06);
+}
+
+
+.setting label {
+
+    color:
+        rgba(255, 255, 255, 0.62);
+
+    font-size:
+        13px;
+
+    font-weight:
+        500;
+}
+
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+.setting select {
+
+    width:
+        100%;
+
+    padding:
+        13px 14px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+    border-radius:
+        13px;
+
+    outline:
+        none;
+
+    background:
+        #171717;
+
+    color:
+        white;
+
+    font-size:
+        14px;
+
+    cursor:
+        pointer;
+}
+
+
+.setting select:focus {
+
+    border-color:
+        rgba(37, 99, 235, 0.7);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.12);
+}
+
+
+/* =========================================================
+   TOGGLE SETTINGS
+========================================================= */
+
+.toggle-setting {
+
+    flex-direction:
+        row;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+}
+
+
+/* =========================================================
+   CHECKBOX
+========================================================= */
+
+input[type="checkbox"] {
+
+    width:
+        20px;
+
+    height:
+        20px;
+
+    accent-color:
+        var(--blue);
+
+    cursor:
+        pointer;
+}
+
+
+/* =========================================================
+   RANGE
+========================================================= */
+
+input[type="range"] {
+
+    width:
+        100%;
+
+    height:
+        4px;
+
+    accent-color:
+        var(--blue);
+
+    cursor:
+        pointer;
+}
+
+
+#zoomValue {
+
+    color:
+        rgba(255, 255, 255, 0.85);
+
+    font-size:
+        12px;
+
+    font-weight:
+        600;
+}
+
+
+/* =========================================================
+   CAPTURE PREVIEW
+========================================================= */
+
+.capture-preview {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    z-index:
+        100;
+
+    display:
+        none;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        20px;
+
+    padding:
+        25px;
+
+    background:
+        rgba(0, 0, 0, 0.97);
+
+    animation:
+        previewIn 0.25s ease;
+}
+
+
+.capture-preview.open {
+
+    display:
+        flex;
+}
+
+
+@keyframes previewIn {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            scale(0.98);
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   CAPTURED MEDIA
+========================================================= */
+
+.capture-preview img,
+.capture-preview video {
+
+    max-width:
+        100%;
+
+    max-height:
+        76vh;
+
+    object-fit:
+        contain;
+
+    border-radius:
+        16px;
+
+    box-shadow:
+        0 20px 70px
+        rgba(0, 0, 0, 0.5);
+}
+
+
+.capture-preview video {
+
+    display:
+        none;
+}
+
+
+/* =========================================================
+   CLOSE CAPTURE
+========================================================= */
+
+.close-preview {
+
+    position:
+        absolute;
+
+    top:
+        20px;
+
+    right:
+        20px;
+
+    width:
+        44px;
+
+    height:
+        44px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    color:
+        white;
+
+    font-size:
+        25px;
+
+    cursor:
+        pointer;
+}
+
+
+/* =========================================================
+   DOWNLOAD BUTTON
+========================================================= */
+
+.preview-actions a {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    min-width:
+        130px;
+
+    padding:
+        13px 22px;
+
+    border-radius:
+        999px;
+
+    background:
+        var(--blue);
+
+    color:
+        white;
+
+    text-decoration:
+        none;
+
+    font-size:
+        14px;
+
+    font-weight:
+        700;
+
+    box-shadow:
+        0 10px 30px
+        rgba(37, 99, 235, 0.25);
+
+    transition:
+        transform 0.18s ease;
+}
+
+
+.preview-actions a:active {
+
+    transform:
+        scale(0.95);
+}
+
+
+/* =========================================================
+   CANVAS
+========================================================= */
+
+#captureCanvas {
+
+    display:
+        none;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (min-width: 600px) {
+
+    .top-bar {
+
+        padding:
+            22px 30px;
+    }
+
+
+    .effects {
+
+        bottom:
+            185px;
+    }
+
+
+    .camera-modes {
+
+        bottom:
+            137px;
+    }
+
+
+    .camera-controls {
+
+        bottom:
+            32px;
+    }
+
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 1000px) {
+
+    .camera {
+
+        width:
+            100%;
+
+        max-width:
+            1600px;
+
+        margin:
+            0 auto;
+    }
+
+
+    #cameraPreview {
+
+        object-fit:
+            contain;
+
+        transform:
+            translate3d(
+                calc(var(--tilt-x) * 3px),
+                calc(var(--tilt-y) * 3px),
+                0
+            );
+    }
+
+
+    #cameraPreview.mirror {
+
+        transform:
+            translate3d(
+                calc(var(--tilt-x) * 3px),
+                calc(var(--tilt-y) * 3px),
+                0
+            )
+            scaleX(-1);
+    }
+
+
+    .camera-controls {
+
+        bottom:
+            35px;
+    }
+
+
+    .effects {
+
+        bottom:
+            190px;
+    }
+
+
+    .camera-modes {
+
+        bottom:
+            140px;
+    }
+
+
+    .settings-panel {
+
+        width:
+            420px;
+    }
+
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1400px) {
+
+    .top-bar {
+
+        padding-left:
+            40px;
+
+        padding-right:
+            40px;
+    }
+
+
+    .camera-controls {
+
+        gap:
+            100px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior:
+            auto !important;
+
+        transition:
+            none !important;
+
+        animation:
+            none !important;
+    }
+
+}
